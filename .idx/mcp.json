@@ -1,3 +1,21 @@
 {
-  "mcpServers": {}
+    "mcpServers": {
+        "mariadb-portable": {
+            "command": "php",
+            "args": [
+                "filament_base_everywere/bin/mcp/mariadb.php"
+            ],
+            "env": {
+                "APP_BASE_PATH": "filament_base_everywere/src"
+            }
+        },
+        "laravel-context": {
+            "command": "php",
+            "args": [
+                "filament_base_everywere/src/artisan",
+                "mcp:serve"
+            ],
+            "description": "Analyse vivante des Routes, Modèles, et Composants Livewire/Filament."
+        }
+    }
 }

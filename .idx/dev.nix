@@ -5,13 +5,16 @@
   channel = "stable-24.05"; # or "unstable"
   # Use https://search.nixos.org/packages to find packages
   packages = [
-    # pkgs.go
-    # pkgs.python311
-    # pkgs.python311Packages.pip
     pkgs.nodejs_20
-    # pkgs.nodePackages.nodemon
     pkgs.mariadb
-    pkgs.libxcrypt-compat # Provides libcrypt.so.1
+    pkgs.ncurses
+    pkgs.libxcrypt-legacy # Use legacy version for GLIBC compatibility
+    pkgs.openssl
+    pkgs.zlib
+    pkgs.stdenv.cc.cc.lib # Provides libstdc++.so.6
+    pkgs.systemd # Provides libsystemd.so.0
+    pkgs.php83
+    pkgs.php83Packages.composer
   ];
   # Sets environment variables in the workspace
   env = {};
